@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Al&Ni QR Architect | Al&Ni Studios </title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: '#6366f1', // Indigo
+                        accent: '#a855f7', // Purple
+                        glass: 'rgba(255, 255, 255, 0.1)',
+                        glassBorder: 'rgba(255, 255, 255, 0.2)',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 10s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .glass-input:focus {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: #6366f1;
+            outline: none;
+        }
+
+        /* Splash Animation */
+        .splash-out { animation: fadeOut 1s forwards ease-in-out; }
+        @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen relative selection:bg-brand selection:text-white">
+
+    <div class="fixed inset-0 w-full h-full overflow-hidden -z-10">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-900 transition-all duration-700">
+        <div class="relative">
+            <div class="absolute inset-0 bg-brand blur-2xl opacity-20 animate-pulse"></div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-brand via-purple-400 to-pink-400 relative z-10 mb-4">Al&Ni</h1>
+        </div>
+        <p class="text-gray-400 tracking-[0.5em] text-sm uppercase animate-pulse">Studios & Technology</p>
+        <div class="mt-8 flex items-center gap-2 text-xs text-gray-600">
+            <span>Loading Modules</span>
+            <span class="animate-bounce">.</span><span class="animate-bounce delay-100">.</span><span class="animate-bounce delay-200">.</span>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-40 border-b border-white/10 bg-slate-900/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-purple-600 flex items-center justify-center shadow-lg shadow-brand/20">
+                    <i class="fa-solid fa-qrcode text-white text-sm"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg tracking-tight leading-none">QR Architect</h1>
+                    <p class="text-[10px] text-gray-400 leading-none">by Al&Ni Studios</p>
+                </div>
+            </div>
+            <a href="https://alnikpsstudio.com.tr" target="_blank" class="hidden md:flex items-center gap-2 text-xs font-medium text-gray-400 hover:text-white transition-colors py-1 px-3 rounded-full border border-white/5 hover:border-white/20 hover:bg-white/5">
+                <span>alnikpsstudio.com.tr</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-10 px-4 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 opacity-0 transition-opacity duration-1000" id="main-content">
+        
+        <div class="lg:col-span-4 space-y-6">
+            
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">İçerik Türü</h2>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setType('url')" class="type-btn active group relative p-3 rounded-xl border border-white/5 hover:bg-white/5 transition-all flex flex-col items-center gap-2" data-type="url">
+                        <i class="fa-solid fa-globe text-xl text-gray-400 group-hover:text-brand transition-colors"></i>
+                        <span class="text-[10px] text-gray-400">URL</span>
+                        <div class="absolute inset-0 border-2 border-brand rounded-xl opacity-0 scale-95 transition-all"></div>
+                    </button>
+                    <button onclick="setType('wifi')" class="type-btn group relative p-3 rounded-xl border border-white/5 hover:bg-white/5 transition-all flex flex-col items-center gap-2" data-type="wifi">
+                        <i class="fa-solid fa-wifi text-xl text-gray-400 group-hover:text-brand transition-colors"></i>
+                        <span class="text-[10px] text-gray-400">WiFi</span>
+                        <div class="absolute inset-0 border-2 border-brand rounded-xl opacity-0 scale-95 transition-all"></div>
+                    </button>
+                    <button onclick="setType('text')" class="type-btn group relative p-3 rounded-xl border border-white/5 hover:bg-white/5 transition-all flex flex-col items-center gap-2" data-type="text">
+                        <i class="fa-solid fa-paragraph text-xl text-gray-400 group-hover:text-brand transition-colors"></i>
+                        <span class="text-[10px] text-gray-400">Metin</span>
+                        <div class="absolute inset-0 border-2 border-brand rounded-xl opacity-0 scale-95 transition-all"></div>
+                    </button>
+                    <button onclick="setType('vcard')" class="type-btn group relative p-3 rounded-xl border border-white/5 hover:bg-white/5 transition-all flex flex-col items-center gap-2" data-type="vcard">
+                        <i class="fa-regular fa-id-card text-xl text-gray-400 group-hover:text-brand transition-colors"></i>
+                        <span class="text-[10px] text-gray-400">Kart</span>
+                        <div class="absolute inset-0 border-2 border-brand rounded-xl opacity-0 scale-95 transition-all"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Veri Girişi</h2>
+                
+                <div id="input-general" class="space-y-4">
+                    <div>
+                        <label class="text-xs text-gray-400 ml-1">Hedef Adres / Metin</label>
+                        <input type="text" id="qr-text" class="w-full mt-2 p-3 rounded-xl glass-input text-sm" placeholder="https://alnikpsstudio.com.tr">
+                    </div>
+                </div>
+
+                <div id="input-wifi" class="space-y-4 hidden">
+                    <input type="text" id="wifi-ssid" class="w-full p-3 rounded-xl glass-input text-sm" placeholder="Ağ Adı (SSID)">
+                    <input type="text" id="wifi-pass" class="w-full p-3 rounded-xl glass-input text-sm" placeholder="Şifre">
+                    <select id="wifi-auth" class="w-full p-3 rounded-xl glass-input text-sm bg-slate-800">
+                        <option value="WPA">WPA/WPA2</option>
+                        <option value="nopass">Şifresiz</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+                <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Görünüm & Marka</h2>
+                
+                <div class="flex gap-4 mb-6">
+                    <div class="flex-1">
+                        <label class="text-xs text-gray-400">QR Rengi</label>
+                        <input type="color" id="color-dark" value="#000000" class="w-full h-10 mt-1 bg-transparent cursor-pointer rounded overflow-hidden">
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-xs text-gray-400">Arka Plan</label>
+                        <input type="color" id="color-light" value="#ffffff" class="w-full h-10 mt-1 bg-transparent cursor-pointer rounded overflow-hidden">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-400">Ortaya Logo Ekle (Opsiyonel)</label>
+                    <div class="mt-2 relative group">
+                        <input type="file" id="logo-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div class="w-full p-3 border border-dashed border-gray-600 rounded-xl flex items-center justify-center gap-2 group-hover:border-brand transition-colors">
+                            <i class="fa-solid fa-cloud-arrow-up text-gray-400"></i>
+                            <span class="text-xs text-gray-400" id="file-label">Logo Seç (PNG/JPG)</span>
+                        </div>
+                    </div>
+                    <button onclick="removeLogo()" id="remove-logo-btn" class="hidden text-xs text-red-400 mt-2 hover:text-red-300">Logoyu Kaldır</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col">
+            
+            <div class="flex-1 glass-panel rounded-3xl p-8 flex flex-col items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+
+                <div class="relative group perspective-1000">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-brand to-purple-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-500"></div>
+                    
+                    <div id="capture-area" class="relative bg-white p-6 rounded-xl shadow-2xl transform transition-transform duration-500 group-hover:rotate-x-2 group-hover:scale-105">
+                        <div id="qrcode"></div>
+                        
+                        <img id="qr-logo-overlay" src="" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 object-contain hidden" style="pointer-events: none;">
+                    </div>
+                </div>
+
+                <div class="mt-10 flex gap-4">
+                    <button onclick="downloadQR()" class="px-8 py-4 bg-white text-slate-900 rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-lg shadow-white/10">
+                        <i class="fa-solid fa-download"></i>
+                        <span>İndir (HQ)</span>
+                    </button>
+                    <button class="w-14 h-14 rounded-xl glass-panel flex items-center justify-center text-yellow-400 hover:text-yellow-300 hover:bg-white/10 transition-all">
+                        <i class="fa-solid fa-share-nodes text-xl"></i>
+                    </button>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <p class="text-xs text-gray-500">Powered by <span class="text-brand font-semibold">Al&Ni Studios</span> Engine</p>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- CONSTANTS ---
+        const DEFAULT_URL = "https://alnikpsstudio.com.tr";
+        
+        // --- ELEMENTS ---
+        const qrText = document.getElementById('qr-text');
+        const qrContainer = document.getElementById('qrcode');
+        const logoInput = document.getElementById('logo-input');
+        const logoOverlay = document.getElementById('qr-logo-overlay');
+        const fileLabel = document.getElementById('file-label');
+        const removeLogoBtn = document.getElementById('remove-logo-btn');
+        const captureArea = document.getElementById('capture-area');
+
+        let qrcodeObj = null;
+        let currentType = 'url';
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Splash Animation
+            setTimeout(() => {
+                document.getElementById('splash-screen').classList.add('splash-out');
+                setTimeout(() => {
+                    document.getElementById('splash-screen').style.display = 'none';
+                    document.getElementById('main-content').classList.remove('opacity-0');
+                }, 800);
+            }, 2200);
+
+            // Default Text
+            qrText.value = DEFAULT_URL;
+
+            // Initialize QR
+            generateQR();
+
+            // Event Listeners
+            setupEvents();
+        });
+
+        function setupEvents() {
+            // Live Input
+            const inputs = document.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                if(input.type !== 'file') {
+                    input.addEventListener('input', debounce(generateQR, 300));
+                }
+            });
+
+            // Logo Handling
+            logoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        logoOverlay.src = event.target.result;
+                        logoOverlay.classList.remove('hidden');
+                        fileLabel.textContent = file.name;
+                        removeLogoBtn.classList.remove('hidden');
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function removeLogo() {
+            logoInput.value = '';
+            logoOverlay.src = '';
+            logoOverlay.classList.add('hidden');
+            fileLabel.textContent = 'Logo Seç (PNG/JPG)';
+            removeLogoBtn.classList.add('hidden');
+        }
+
+        function setType(type) {
+            currentType = type;
+            
+            // Visual Update Buttons
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                const isActive = btn.dataset.type === type;
+                if(isActive) {
+                    btn.querySelector('.absolute').classList.remove('opacity-0', 'scale-95');
+                    btn.querySelector('i').classList.add('text-brand');
+                } else {
+                    btn.querySelector('.absolute').classList.add('opacity-0', 'scale-95');
+                    btn.querySelector('i').classList.remove('text-brand');
+                }
+            });
+
+            // Show/Hide Inputs
+            document.getElementById('input-general').classList.add('hidden');
+            document.getElementById('input-wifi').classList.add('hidden');
+            
+            if (type === 'wifi') {
+                document.getElementById('input-wifi').classList.remove('hidden');
+            } else {
+                document.getElementById('input-general').classList.remove('hidden');
+                if(type === 'url') qrText.placeholder = DEFAULT_URL;
+                if(type === 'text') qrText.placeholder = "Mesajınızı yazın...";
+            }
+            generateQR();
+        }
+
+        function generateQR() {
+            let data = "";
+            
+            if (currentType === 'wifi') {
+                const ssid = document.getElementById('wifi-ssid').value;
+                const pass = document.getElementById('wifi-pass').value;
+                const auth = document.getElementById('wifi-auth').value;
+                if(!ssid) return;
+                data = `WIFI:T:${auth};S:${ssid};P:${pass};;`;
+            } else {
+                data = qrText.value || DEFAULT_URL;
+            }
+
+            const colorDark = document.getElementById('color-dark').value;
+            const colorLight = document.getElementById('color-light').value;
+
+            qrContainer.innerHTML = '';
+            
+            // Background update for the container (for seamless look)
+            captureArea.style.backgroundColor = colorLight;
+
+            qrcodeObj = new QRCode(qrContainer, {
+                text: data,
+                width: 250,
+                height: 250,
+                colorDark : colorDark,
+                colorLight : colorLight,
+                correctLevel : QRCode.CorrectLevel.H // High error correction for logos
+            });
+        }
+
+        function downloadQR() {
+            const btn = document.querySelector('button[onclick="downloadQR()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> İşleniyor...';
+            
+            // Use html2canvas to capture the div with the QR + Logo
+            html2canvas(captureArea, {
+                scale: 2, // High resolution
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `AlNi-QR-${Date.now()}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                
+                btn.innerHTML = originalText;
+            });
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), wait);
+            };
+        }
+    </script>
+</body>
+</html>
